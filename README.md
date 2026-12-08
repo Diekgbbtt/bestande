@@ -178,7 +178,7 @@ This scale-up cycle added nginx as reverse proxy and another backend host. Nginx
 The second VM replicates the stack on the first VM.
 
 With nginx fronting the in-app latency measurements were inaccurate,  missed TLS handshakes and proxy throttling entirely.
-We installed Google's `mtail` (`v3.0.8`) on `VM1` port `3903` to tail `/var/log/nginx/timed.log` (which logs `$remote_addr $request_time $upstream_response_time $request $status`) into the `nginx_request_duration_seconds` histogram across 16 buckets from `0.001` to `90` seconds.
+We installed Google's `mtail` on `VM1` to tail `/var/log/nginx/timed.log` (which logs `$remote_addr $request_time $upstream_response_time $request $status`) into the `nginx_request_duration_seconds` histogram across 16 buckets from `0.001` to `90` seconds.
 From then on the latency is measured as round trip at the proxy layer.
 
 In ApacheBench (`ab -n 900000 -c 1000 -k`), mean throughput rose from `4719.38` rps (`4719` rps) against before the load balancer to `5927.89` rps (`5928` rps) with it.
@@ -186,7 +186,7 @@ The 95th percentile latency dropped from `216 ms` to `34 ms` in `ab` and `46 ms`
 
 The verdict: the scaled two-VM stack meets the SLO with margin.
 
-## Pointers
+## Docs Pointers
 
 - [`sre-weekly-reports/`](sre-weekly-reports/): Weekly lab logs and final presentation; open [`sre-final-presentation.pdf`](sre-weekly-reports/sre-final-presentation.pdf) first for the architecture diagrams, then [`week_05.md`](sre-weekly-reports/week_05.md) for the SLO and burn-rate design tables, [`week_03_04.md.md`](sre-weekly-reports/week_03_04.md.md) for exporter flags and Grafana queries, and [`week_02.md`](sre-weekly-reports/week_02.md) for the initial VM shell history.
 - [`prometheus/`](prometheus/): Prometheus server config, alert rules, blackbox config, and curl load generator; open [`prometheus/prometheus.yml`](prometheus/prometheus.yml) and [`prometheus/rules/rules.yml`](prometheus/rules/rules.yml) first.
